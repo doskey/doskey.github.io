@@ -104,6 +104,7 @@
         scenes.forEach(img => img.classList.toggle('active', img === target));
         captions.forEach((caption, i) => caption.hidden = i !== selected);
         find('.scene-number').textContent = String(selected + 1).padStart(2, '0');
+        find('.landscape').dispatchEvent(new CustomEvent('scenechange', { detail: selected }));
     }
     function carousel(container, move) {
         container.querySelectorAll('[data-step]').forEach(button => {
@@ -150,18 +151,29 @@
     const viewer = find('#viewer');
     let current = 0;
     function showImage(index) {
-        current = wrap(index, figures.length);
-        const figure = figures[current];
+        const film = viewer.classList.contains('film');
+        current = wrap(index, film ? sceneUrls.length + 1 : figures.length);
+        const shot = film ? current - 1 : current + 1;
+        const figure = figures[shot - 1];
         const image = viewer.querySelector('img');
-        image.src = figure.querySelector('a').href;
-        image.alt = figure.querySelector('img').alt;
-        viewer.querySelector('span').textContent = figure.querySelector('h3').textContent;
+        const caption = shot < 0 ? 'doskey.net' : captions[shot].textContent;
+        image.src = sceneUrls[Math.max(0, shot)];
+        image.alt = figure ? figure.querySelector('img').alt : caption;
+        viewer.querySelector('.viewer-bar span').textContent = film ? caption : figure.querySelector('h3').textContent;
+        viewer.dataset.shot = shot;
     }
     if (viewer.showModal) {
+        find('#reel').addEventListener('click', () => {
+            viewer.classList.add('film');
+            showImage(0);
+            viewer.showModal();
+        });
+        viewer.addEventListener('close', () => viewer.classList.remove('film'));
         figures.forEach((figure, i) => {
             figure.querySelector('a').addEventListener('click', event => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
+                viewer.classList.remove('film');
                 showImage(i);
                 viewer.showModal();
             });
