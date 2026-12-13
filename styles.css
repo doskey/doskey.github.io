@@ -63,7 +63,7 @@ img { display: block; }
 .skip { position: fixed; z-index: 5; left: 1rem; top: -100px; padding: 12px 20px; background: var(--night); }
 .skip:focus { top: 1rem; }
 
-/* The image fills a landscape display. Portrait screens get a separate, lower horizon. */
+/* Wide screens use the full hero as a backdrop. */
 .hero {
     position: relative;
     isolation: isolate;
@@ -89,7 +89,7 @@ img { display: block; }
 }
 .scene.active { opacity: 1; }
 /* Leave room for the title on the left and the scene controls below the keyboard. */
-@media (min-width: 1101px), (min-width: 741px) and (aspect-ratio > 6/5), (min-width: 600px) and (aspect-ratio > 3/2) {
+@media (min-width: 1101px), (min-width: 741px) and (aspect-ratio > 6/5), (min-width: 600px) and (min-aspect-ratio: 3/2) {
     .scene:first-child {
         --clearance: clamp(24px, 60px - 2vw, 44px);
         inset: auto 0 var(--clearance) auto;
@@ -367,36 +367,37 @@ footer a { min-height: 44px; gap: 10px; }
     .gallery { gap: 18px; }
     figcaption p { font-size: 15px; }
 }
-@media (max-aspect-ratio: 6/5) and (max-width: 1100px), (max-width: 740px) and (max-aspect-ratio: 3/2), (max-width: 599px) {
+@media (max-aspect-ratio: 6/5) and (max-width: 1100px), (max-width: 740px) and (aspect-ratio < 3/2), (max-width: 599px) {
+    /* Let the intro set its own height. The art sits between the actions and the picker. */
     .hero {
-        min-height: min(100svh, clamp(820px, 240vw, 1220px));
+        grid-template-rows: auto auto minmax(min(60vw, 520px), 1fr) auto;
+        min-height: min(100svh, 220vw, 1220px);
     }
-    .scene {
-        inset: auto 0 30px;
-        height: min(65%, 120vw);
-        object-position: 94% 65%;
-        mask-image: linear-gradient(transparent, black 36%, black 90%, transparent 100%);
+    .landscape {
+        position: relative;
+        grid-row: 3;
+        align-self: end;
+        max-height: 90vw;
+        container-type: size;
     }
-    .scene:first-child { max-height: 102vw; object-position: 99% 65%; }
-    /* Keep both the open manga and the gamepad in the portrait crop. */
-    .scene[src$="/acg.webp"] { max-height: 94vw; }
+    /* Crop the empty left side, limiting zoom on short screens. */
+    .scene { inset: 0 0 0 auto; width: 162%; max-width: 225cqh; object-position: right bottom; }
+    .scene:first-child { width: 178%; max-width: 250cqh; }
+    .scene[src$="/drive.webp"] { width: 196%; max-width: 260cqh; }
     .landscape::after {
-        background: linear-gradient(180deg, var(--night), #0a111895 47%, transparent 68%, transparent 83%, var(--night) 98%);
+        background: linear-gradient(180deg, var(--night), transparent 14%, transparent 92%, var(--night));
     }
     .stars .icon:nth-child(1) { left: 68%; top: 12%; }
     .stars .icon:nth-child(2) { left: 8%; top: 10%; }
     .stars .icon:nth-child(3) { left: 86%; top: 30%; }
-    .hero-body { padding-block: 28px clamp(204px, min(33svh, 74vw), 410px); }
+    .hero-body { padding-block: clamp(28px, 5svh, 64px) 18px; }
     .intro { width: 100%; }
     h1 { font-size: min(20.6vw, 120px); }
     .roles { font-size: min(4.2vw, 21px); margin-top: 17px; }
     .roles:lang(en) { font-size: clamp(15px, 2.73vw, 20px); }
     .intro-copy, :lang(zh) .intro-copy { max-width: 27em; }
     .actions { margin-top: 24px; }
-    .hero-foot { padding-block: 12px 20px; }
-}
-@media (min-width: 641px) and (max-width: 1100px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 6/5) {
-    .hero-body { padding-block: 18px 29svh; }
+    .hero-foot { padding-block: 8px 20px; }
 }
 @media (max-width: 640px) {
     :root { --gutter: 6vw; }
@@ -470,9 +471,9 @@ footer a { min-height: 44px; gap: 10px; }
     h2:lang(zh) { font-size: 8.65vw; }
 }
 @media (max-width: 640px) and (max-height: 760px) {
-    .hero-body { padding-block: 15px max(146px, 27svh); }
-    .hero-foot { padding-block: 8px 12px; }
-    .scene { height: min(56%, 116vw); inset-block-end: 25px; }
+    .masthead { padding-block: 10px; }
+    .hero-body { padding-block: 14px; }
+    .hero-foot { padding-block: 4px 12px; }
     .roles { margin-top: 13px; }
     .intro-copy { margin-top: 12px; }
     .actions { margin-top: 20px; }
