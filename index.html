@@ -3,30 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doskey Lee — Serial Founder, Product Leader & Builder</title>
-    <meta name="description" content="Doskey Lee (李丁盼) — Serial founder and product leader with 20+ years across cybersecurity, mobile, crypto, and AI. Built products reaching 100M+ users. Founder of AppCooking (acquired) and Pixel Flux.">
-    <meta name="keywords" content="Doskey Lee, 李丁盼, serial founder, product leader, AI, AIGC, Cheetah Mobile, AppCooking, Pixel Flux, Pionex, startup founder, builder">
+    <title>Doskey Lee — Builder, Tech Geek, Product Creator &amp; Serial Founder</title>
+    <meta name="description" content="Doskey Lee (李丁盼) — Builder, tech geek, product creator, serial founder and Bitcoin believer. I build mobile apps, cryptocurrency trading products and embedded systems.">
+    <meta name="keywords" content="Doskey Lee, 李丁盼, software engineering, product management, cybersecurity, mobile apps, cryptocurrency, Bitcoin, AI agents, on-device AI, embedded systems, hardware, Cheetah Mobile, AppCooking, Pixel Flux, Pionex">
     <meta name="author" content="Doskey Lee">
     <link rel="canonical" href="https://doskey.net/">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0b0f14">
+    <link rel="icon" href="assets/mac.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/mac.png">
+    <link rel="preload" href="assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/studio.webp" as="image">
+    <link rel="stylesheet" href="styles.css">
+    <script src="site.js" defer></script>
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Doskey Lee — Serial Founder, Product Leader & Builder">
-    <meta property="og:description" content="20+ years building products across cybersecurity, mobile, crypto, and AI. 100M+ users reached. Multiple companies founded.">
+    <meta property="og:title" content="Doskey Lee — Builder, Tech Geek, Product Creator &amp; Serial Founder">
+    <meta property="og:description" content="I’ve written kernel code, shipped 80+ apps with my teams and built cryptocurrency trading products. I’m a Bitcoin believer.">
     <meta property="og:url" content="https://doskey.net/">
     <meta property="og:site_name" content="Doskey Lee">
-    <meta property="og:image" content="https://doskey.net/og-image.png">
+    <meta property="og:image" content="https://doskey.net/assets/share-studio.jpg">
+    <meta property="og:image:alt" content="Doskey Lee — Builder, Tech Geek, Product Creator, Serial Founder. A tabby sleeps by a white keyboard at a three-screen desk overlooking the city at night.">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@doskey">
-    <meta name="twitter:title" content="Doskey Lee — Serial Founder, Product Leader & Builder">
-    <meta name="twitter:description" content="20+ years building products across cybersecurity, mobile, crypto, and AI. 100M+ users reached. Multiple companies founded.">
-    <meta name="twitter:image" content="https://doskey.net/og-image.png">
+    <meta name="twitter:title" content="Doskey Lee — Builder, Tech Geek, Product Creator &amp; Serial Founder">
+    <meta name="twitter:description" content="I’ve written kernel code, shipped 80+ apps with my teams and built cryptocurrency trading products. I’m a Bitcoin believer.">
+    <meta name="twitter:image" content="https://doskey.net/assets/share-studio.jpg">
+    <meta name="twitter:image:alt" content="Doskey Lee — Builder, Tech Geek, Product Creator, Serial Founder. A tabby sleeps by a white keyboard at a three-screen desk overlooking the city at night.">
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -36,9 +44,9 @@
         "name": "Doskey Lee",
         "alternateName": "李丁盼",
         "url": "https://doskey.net",
-        "jobTitle": "Serial Founder & Product Leader",
-        "description": "Serial founder and product leader with 20+ years across cybersecurity, mobile internet, crypto, and AI.",
-        "knowsAbout": ["AI", "AIGC", "Product Management", "Startup", "Cybersecurity", "Mobile Apps", "Crypto", "On-device Inference"],
+        "jobTitle": "Product Creator & Serial Founder",
+        "description": "Builder, tech geek, product creator, serial founder and Bitcoin believer with 20+ years in security software, mobile apps, cryptocurrency trading systems and AI.",
+        "knowsAbout": ["Software Engineering", "Product Management", "Cybersecurity", "Mobile Apps", "Cryptocurrency", "Bitcoin", "AI", "AIGC", "On-device Inference", "Embedded Systems", "Hardware", "Startup"],
         "sameAs": [
             "https://github.com/doskey",
             "https://x.com/doskey",
@@ -54,562 +62,301 @@
         }
     }
     </script>
-    <style>
-        :root {
-            --bg: #050508;
-            --text: #e8e8e8;
-            --dim: #555;
-            --accent: #00ff88;
-            --accent2: #ff3366;
-            --glow: rgba(0, 255, 136, 0.15);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            overflow-x: hidden;
-            text-shadow: 0 0 8px rgba(232, 232, 232, 0.08);
-            animation: crt-flicker 8s infinite;
-        }
-
-        @keyframes crt-flicker {
-            0%, 97%, 100% { opacity: 1; }
-            97.5% { opacity: 0.92; }
-            98% { opacity: 1; }
-            98.5% { opacity: 0.96; }
-        }
-
-        body::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background: repeating-linear-gradient(
-                0deg, transparent, transparent 2px,
-                rgba(0, 0, 0, 0.08) 2px, rgba(0, 0, 0, 0.08) 4px
-            );
-            pointer-events: none;
-            z-index: 999;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            opacity: 0.03;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: 998;
-        }
-
-        .canvas { position: fixed; inset: 0; z-index: 0; }
-
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 100px 32px;
-        }
-
-        /* HERO */
-        .hero { margin-bottom: 96px; }
-
-        .hero h1 {
-            font-size: clamp(3rem, 8vw, 5.5rem);
-            font-weight: 800;
-            letter-spacing: -3px;
-            line-height: 1;
-            margin-bottom: 16px;
-        }
-
-        .hero h1 .glitch {
-            position: relative;
-            display: inline-block;
-            color: #d0ffe8;
-            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3), 0 0 40px rgba(0, 255, 136, 0.1);
-        }
-
-
-        .hero h1 .glitch::before,
-        .hero h1 .glitch::after {
-            content: attr(data-text);
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-        }
-
-        .hero h1 .glitch::before {
-            color: var(--accent);
-            opacity: 0;
-            animation: glitch-1 4s infinite linear alternate-reverse;
-            text-shadow: 0 0 20px var(--glow);
-        }
-
-        .hero h1 .glitch::after {
-            color: var(--accent2);
-            opacity: 0;
-            animation: glitch-2 4s infinite linear alternate-reverse;
-            text-shadow: 0 0 20px rgba(255, 51, 102, 0.15);
-        }
-
-        @keyframes glitch-1 {
-            0%, 92% { transform: translate(0); opacity: 0; }
-            93% { transform: translate(-3px, 1px); opacity: 0.4; }
-            94% { transform: translate(2px, -1px); opacity: 0.3; }
-            95% { transform: translate(-1px, 2px); opacity: 0.4; }
-            96%, 100% { transform: translate(0); opacity: 0; }
-        }
-
-        @keyframes glitch-2 {
-            0%, 90% { transform: translate(0); opacity: 0; }
-            91% { transform: translate(3px, -1px); opacity: 0.4; }
-            92% { transform: translate(-2px, 1px); opacity: 0.3; }
-            93% { transform: translate(1px, -1px); opacity: 0.4; }
-            94%, 100% { transform: translate(0); opacity: 0; }
-        }
-
-        .hero .sub {
-            font-size: 0.95rem;
-            color: var(--dim);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            line-height: 1.6;
-        }
-
-        .hero .sub span { color: var(--accent); text-shadow: 0 0 12px var(--glow), 0 0 2px var(--accent); }
-
-        /* SECTIONS */
-        .section {
-            margin-bottom: 72px;
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeUp 0.6s forwards;
-        }
-
-        .section:nth-child(2) { animation-delay: 0.1s; }
-        .section:nth-child(3) { animation-delay: 0.2s; }
-        .section:nth-child(4) { animation-delay: 0.3s; }
-        .section:nth-child(5) { animation-delay: 0.4s; }
-        .section:nth-child(6) { animation-delay: 0.5s; }
-        .section:nth-child(7) { animation-delay: 0.6s; }
-
-        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-
-        .section-label {
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--accent);
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .section-label {
-            text-shadow: 0 0 8px var(--glow), 0 0 2px var(--accent);
-        }
-
-        .section-label::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, var(--accent), transparent);
-            opacity: 0.3;
-        }
-
-        /* About */
-        .about p {
-            font-size: 1.05rem;
-            line-height: 1.8;
-            margin-bottom: 16px;
-            color: #bbb;
-        }
-
-        .about .highlight {
-            color: var(--accent);
-            border-bottom: 1px solid var(--accent);
-            text-shadow: 0 0 6px var(--glow);
-        }
-
-        /* Stats */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 16px;
-            margin-top: 8px;
-        }
-
-        .stat {
-            background: rgba(0, 255, 136, 0.03);
-            border: 1px solid rgba(0, 255, 136, 0.08);
-            padding: 20px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-        .stat:hover {
-            border-color: var(--accent);
-            box-shadow: 0 0 24px rgba(0, 255, 136, 0.08);
-        }
-
-        .stat .num {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--accent);
-            display: block;
-            line-height: 1;
-            margin-bottom: 6px;
-            text-shadow: 0 0 10px var(--glow), 0 0 2px var(--accent);
-        }
-
-        .stat .label {
-            font-size: 0.7rem;
-            color: var(--dim);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Timeline */
-        .timeline { list-style: none; position: relative; }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0; top: 8px; bottom: 8px;
-            width: 1px;
-            background: linear-gradient(180deg, var(--accent), var(--accent2));
-            opacity: 0.3;
-        }
-
-        .timeline li {
-            padding-left: 24px;
-            margin-bottom: 24px;
-            position: relative;
-            font-size: 0.9rem;
-        }
-
-        .timeline li::before {
-            content: '';
-            position: absolute;
-            left: -3px; top: 8px;
-            width: 7px; height: 7px;
-            background: var(--accent);
-            border-radius: 50%;
-            box-shadow: 0 0 8px var(--glow);
-        }
-
-        .timeline li:last-child::before {
-            background: var(--accent2);
-            box-shadow: 0 0 8px rgba(255, 51, 102, 0.3);
-        }
-
-        .timeline .period { color: var(--dim); font-size: 0.75rem; display: block; margin-bottom: 2px; }
-        .timeline .title { color: var(--text); }
-        .timeline .place { color: var(--accent); opacity: 0.7; }
-        .timeline .desc { color: var(--dim); font-size: 0.8rem; margin-top: 4px; display: block; }
-
-        /* Domains */
-        .domain-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 12px;
-        }
-
-        .domain-item {
-            background: rgba(0, 255, 136, 0.03);
-            border: 1px solid rgba(0, 255, 136, 0.1);
-            padding: 16px;
-            transition: all 0.3s;
-            cursor: default;
-        }
-
-        .domain-item:hover {
-            border-color: var(--accent);
-            box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .domain-item .domain-name {
-            font-size: 0.85rem;
-            color: var(--text);
-            margin-bottom: 4px;
-        }
-
-        .domain-item .domain-desc {
-            font-size: 0.7rem;
-            color: var(--dim);
-        }
-
-        /* Interests */
-        .interests-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .interest-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.9rem;
-            color: #888;
-            padding: 8px 0;
-            transition: color 0.3s;
-        }
-
-        .interest-item:hover { color: var(--text); }
-        .interest-item .icon { font-size: 1.2rem; width: 28px; text-align: center; }
-
-        /* Links */
-        .links { display: flex; gap: 32px; }
-
-        .links a {
-            color: var(--dim);
-            text-decoration: none;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            position: relative;
-            transition: color 0.3s;
-        }
-
-        .links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px; left: 0;
-            width: 0; height: 1px;
-            background: var(--accent);
-            transition: width 0.3s;
-        }
-
-        .links a:hover { color: var(--accent); }
-        .links a:hover::after { width: 100%; }
-
-        .footer {
-            margin-top: 100px;
-            padding-top: 24px;
-            border-top: 1px solid #111;
-            font-size: 0.7rem;
-            color: #555;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .footer .quote { font-style: italic; }
-
-        @media (max-width: 600px) {
-            .container { padding: 60px 20px; }
-            .hero h1 { letter-spacing: -2px; }
-            .interests-grid { grid-template-columns: 1fr; }
-            .domain-grid { grid-template-columns: 1fr; }
-            .stats { grid-template-columns: 1fr 1fr; }
-            .footer { flex-direction: column; gap: 8px; }
-        }
-    </style>
 </head>
 <body>
-    <canvas class="canvas" id="bg"></canvas>
+    <!-- Pixelarticons (MIT, see assets/pixelarticons-MIT.txt) and the original site’s social marks. -->
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+        <symbol id="i-mail" viewBox="0 0 24 24"><path d="M6 8h2v2H6zm2 2h2v2H8zm10-2h-2v2h2zm-2 2h-2v2h2zm-6 2h4v2h-4zM2 6h2v12H2zm18 0h2v12h-2zM4 4h16v2H4zm0 14h16v2H4z"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><path d="M6 2h12v2H6zm0 18h12v2H6zM4 4h2v2H4zm5 0h2v2H9zm0 14h2v2H9zm4 0h2v2h-2zM7 6h2v12H7zm8 0h2v12h-2zm-2-2h2v2h-2zm7 0h-2v2h2zM2 6h2v12H2zm20 0h-2v12h2zM4 18h2v2H4zm16 0h-2v2h2z"/><path d="M3 11h18v2H3z"/></symbol>
+        <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M13 22h-2v-2H9v-2h2V6H9V4h2V2h2v20Zm-4-4H7v-2h2v2Zm-2-8H5v4h2v2H3V8h4v2Zm10.001 5.224h-2v-2H17v-2h-1.999v-2h2v2H19v2h-1.999v2Zm3.999 0h-2v-2h2v2Zm0-4h-2v-2h2v2ZM9 8H7V6h2v2Z"/></symbol>
+        <symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M13 22h-2v-2H9v-2h2V6H9V4h2V2h2v20Zm-4-4H7v-2h2v2Zm10 0h-4v-2h4v2ZM7 10H5v4h2v2H3V8h4v2Zm14 6h-2V8h2v8Zm-4-2h-2v-4h2v4ZM9 8H7V6h2v2Zm10 0h-4V6h4v2Z"/></symbol>
+        <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M13 12h6v2h-2v2h-2v2h-2v2h-2v-2H9v-2H7v-2H5v-2h6V4h2v8Z"/></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M11 20h2V4h-2zm2-12h2V6h-2zm2 2h2V8h-2zm2 2h2v-2h-2zm-6-4H9V6h2z"/><path d="M15 10H7V8h8zm2 2H5v-2h12z"/></symbol>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M8 13v-2h2v2H8Zm2-2V9h2v2h-2Zm0 4v-2h2v2h-2Zm2-6V7h2v2h-2Zm0 8v-2h2v2h-2Zm2-10V5h2v2h-2Zm0 12v-2h2v2h-2Z"/></symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M16 13v-2h-2v2h2Zm-2-2V9h-2v2h2Zm0 4v-2h-2v2h2Zm-2-6V7h-2v2h2Zm0 8v-2h-2v2h2ZM10 7V5H8v2h2Zm0 12v-2H8v2h2Z"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M20 18H4v-2h16v2Zm0-5H4v-2h16v2Zm0-5H4V6h16v2Z"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 19H5V17H7V19ZM19 19H17V17H19V19ZM9 15V17H7V15H9ZM17 17H15V15H17V17ZM11 15H9V13H11V15ZM15 15H13V13H15V15ZM13 13H11V11H13V13ZM11 11H9V9H11V11ZM15 11H13V9H15V11ZM9 9H7V7H9V9ZM17 9H15V7H17V9ZM7 7H5V5H7V7ZM19 7H17V5H19V7Z"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M13 11h7v2h-7v7h-2v-7H4v-2h7V4h2v7Z"/></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 11h16v2H4z"/></symbol>
+        <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M5 3h14v2H5zm0 16h14v2H5zM3 5h2v14H3zm16 0h2v14h-2zM9 7h6v2H9zm0 8h6v2H9zM7 9h2v6H7zm8 0h2v6h-2zm-4-8h2v2h-2zm0 20h2v2h-2zM1 11h2v2H1zm20 0h2v2h-2zm0-4h2v2h-2zm0 8h2v2h-2zM1 15h2v2H1zm0-8h2v2H1zm6-6h2v2H7zm8 0h2v2h-2zm0 20h2v2h-2zm-8 0h2v2H7z"/></symbol>
+        <symbol id="i-coins" viewBox="0 0 24 24"><path d="M6 2h6v2H6zM4 4h2v2H4zm8 0h2v2h-2zm-8 8h2v2H4zm8 0h2v2h-2zm-6 2h6v2H6zM2 6h2v6H2zm12 0h2v6h-2z"/><path d="M14 8h4v2h-4zm-4 10h2v2h-2zm8-8h2v2h-2zm-6 10h2v2h-2zm6-2h2v2h-2z"/><path d="M12 20h6v2h-6zm-4-6h2v4H8zm12-2h2v6h-2zM7 6h4v2H7z"/><path d="M9 6h2v6H9zm6 8h2v4h-2zm-1-2h3v2h-3z"/></symbol>
+        <symbol id="i-smartphone" viewBox="0 0 24 24"><path d="M6 2h12v2H6zm0 18h12v2H6zM4 4h2v16H4zm14 0h2v16h-2zm-7 13h2v2h-2z"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M4 2h16v2H4zM2 4h2v10H2zm18 0h2v10h-2zM4 14h2v2H4zm2 2h2v2H6zm4 4h4v2h-4zm10-6h-2v2h2zm-2 2h-2v2h2zm-2 2h-2v2h2zm-6 0H8v2h2z"/></symbol>
+        <symbol id="i-monitor" viewBox="0 0 24 24"><path d="M4 2h16v2H4zm0 14h16v2H4zM2 4h2v12H2zm18 0h2v12h-2zm-9 14h2v2h-2zm-3 2h8v2H8z"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 6h12v2H8zM4 2h12v2H4zm2 6h2v12H6zM2 4h2v12H2zm6 16h12v2H8zM20 8h2v12h-2zm-4-4h2v2h-2zM4 16h2v2H4z"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M10 18H8v-2h2v2Zm-2-2H6v-2h2v2Zm4-2v2h-2v-2h2Zm-6 0H4v-2h2v2Zm8 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm2-2h-2V6h2v2Z"/></symbol>
+        <symbol id="i-open" viewBox="0 0 24 24"><path d="M5 5h6v2H5zm8-2h8v2h-8zM5 19h12v2H5zM3 7h2v12H3zm14 6h2v6h-2z"/><path d="M19 3h2v8h-2zm-8 8h2v2h-2zm6-4h-2v2h2zm2-2h-2v2h2zm-4 4h-2v2h2zm-4 4H9v2h2z"/></symbol>
+        <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 1h2v4h-2zm0 22h2v-4h-2zM9 5h2v4H9zm0 14h2v-4H9zm4-14h2v4h-2zm0 14h2v-4h-2zM5 9h4v2H5zm14 0h-4v2h4zM1 11h4v2H1zm22 0h-4v2h4zM5 13h4v2H5zm14 0h-4v2h4z"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+    </svg>
 
-    <div class="container">
-        <div class="hero">
-            <h1><span class="glitch" data-text="DOSKEY LEE">DOSKEY LEE</span></h1>
-            <div class="sub"><span>serial founder</span> · product leader · builder</div>
-        </div>
+    <a class="skip" href="#about" data-zh="跳到个人简介">Skip to about</a>
+    <main>
+        <div id="top" class="hero">
+            <div class="landscape" aria-hidden="true">
+                <img class="scene active" src="assets/studio.webp" width="1672" height="941" alt="" fetchpriority="high">
+                <div class="stars">
+                    <svg class="icon"><use href="#i-sparkle"/></svg>
+                    <svg class="icon"><use href="#i-sparkle"/></svg>
+                    <svg class="icon"><use href="#i-sparkle"/></svg>
+                </div>
+            </div>
 
-        <div class="section">
-            <div class="section-label">About</div>
-            <div class="about">
-                <p>Every few years, a new technology cracks open a window of opportunity. My job is to <span class="highlight">find the edge where new tech meets real demand</span> — and ship before the window closes.</p>
-                <p>Five waves — Internet, security, mobile, crypto, AI — each time founding companies, building teams, and shipping products. <span class="highlight">80+</span> in total, reaching hundreds of millions of users.</p>
-                <p>Now I'm deep in <span class="highlight">AI agents and on-device intelligence</span>. The next window is opening.</p>
+            <header class="wrap masthead">
+                <a class="wordmark" href="#top"><img src="assets/mac.png" alt="" width="44" height="44">doskey.net</a>
+                <nav id="navigation" aria-label="Main" data-zh-label="主导航">
+                    <a href="#about" data-zh="关于我">About</a>
+                    <a href="#journey" data-zh="经历">Journey</a>
+                    <a href="#interests" data-zh="工作之外">Beyond work</a>
+                    <a href="#contact" data-zh="联系我">Contact</a>
+                </nav>
+                <div class="tools" hidden>
+                    <button id="language" aria-label="切换到中文" data-zh-label="Switch to English">
+                        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+                        <span data-zh="EN">中文</span>
+                    </button>
+                    <button id="sound" aria-label="Background music" data-zh-label="背景音乐" aria-pressed="false">
+                        <svg class="icon" aria-hidden="true"><use href="#i-volume-x"/></svg>
+                    </button>
+                    <audio id="music" loop preload="none" src="assets/evening.mp3"></audio>
+                    <button id="menu" aria-label="Menu" data-zh-label="菜单" aria-expanded="false" aria-controls="navigation">
+                        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="wrap hero-body">
+                <div class="intro">
+                    <h1>Doskey Lee<span class="cursor" aria-hidden="true">_</span></h1>
+                    <p class="roles"><span data-zh="构建者、技术极客">Builder · Tech Geek</span><span class="role-divider" data-zh="、"> · </span><span data-zh="产品创建者、连续创业者">Product Creator · Serial Founder</span></p>
+                    <p class="intro-copy" data-zh="我是李丁盼。早年写内核代码，后来带团队开发了 80 多款应用，也做过加密货币交易产品。我是一名比特币信仰者。">I’ve written kernel code, shipped 80+ apps with my teams and built cryptocurrency trading products. I’m a Bitcoin believer.</p>
+                    <div class="actions">
+                        <a class="primary" href="#contact">
+                            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                            <span data-zh="联系我">Get in touch</span>
+                        </a>
+                        <div class="social">
+                            <a href="https://github.com/doskey" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                            </a>
+                            <a href="https://x.com/doskey" aria-label="X" target="_blank" rel="noopener noreferrer">
+                                <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/doskey/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+                                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wrap hero-foot">
+                <a class="scroll" href="#about">
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+                    <span data-zh="向下探索">Scroll to explore</span>
+                </a>
+                <div class="scene-picker" role="group" aria-label="Change scenery" data-zh-label="切换场景" hidden>
+                    <div class="scene-label" aria-live="polite" aria-atomic="true">
+                        <span class="scene-number">01</span>
+                        <span data-zh="技术与产品">Code &amp; product</span>
+                        <span data-zh="嵌入式系统和硬件" hidden>Embedded systems</span>
+                        <span data-zh="跑车" hidden>Sports cars</span>
+                        <span data-zh="ACG · 游戏与动漫" hidden>ACG</span>
+                    </div>
+                    <button class="step" aria-label="Previous scene" data-zh-label="上个场景" data-step="-1">
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+                    </button>
+                    <button class="step" aria-label="Next scene" data-zh-label="下个场景" data-step="1">
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                    </button>
+                </div>
             </div>
         </div>
 
-        <div class="section">
-            <div class="section-label">Numbers</div>
-            <div class="stats">
-                <div class="stat">
-                    <span class="num">20+</span>
-                    <span class="label">Years Shipping</span>
+        <div class="content wrap">
+            <section id="about">
+                <div class="split">
+                    <div>
+                        <p class="label"><span>01</span><span data-zh="关于我">About me</span></p>
+                        <h2 data-zh="从代码到产品">From code to product</h2>
+                    </div>
+                    <div class="prose">
+                        <p data-zh="做安全软件时，我常常要跟着一段代码，一路追到操作系统内核。后来带团队做移动产品，我开始琢磨，用户今天装了我们的应用，明天为什么还会打开它？">Building security software, I’d trace code all the way into the OS kernel. When I started leading mobile teams, I got just as curious about what would bring someone back to an app the day after they installed it.</p>
+                        <p data-zh="从工具应用、内容平台到交易系统，我和团队做的产品触达了上亿用户。这些年我也创办了四家公司，其中 AppCooking 后来被收购。">My teams and I have built mobile tools, content platforms and trading systems that reached over 100 million people. I’ve also founded four companies, including AppCooking, which was later acquired.</p>
+                    </div>
                 </div>
-                <div class="stat">
-                    <span class="num">100M+</span>
-                    <span class="label">Users Reached</span>
+                <dl class="numbers">
+                    <div><dt data-zh="从业年限">Years building</dt><dd>20<span>+</span></dd></div>
+                    <div><dt data-zh="已发布应用">Apps shipped</dt><dd>80<span>+</span></dd></div>
+                    <div><dt data-zh="累计触达用户">Users reached</dt><dd>100M<span>+</span></dd></div>
+                    <div><dt data-zh="创办公司">Companies built</dt><dd>4</dd></div>
+                </dl>
+            </section>
+
+            <section id="journey" class="split">
+                <div class="journey-intro">
+                    <p class="label"><span>02</span><span data-zh="经历">Journey</span></p>
+                    <h2 data-zh="五次技术浪潮">Five waves</h2>
+                    <button id="expand" class="text-action" aria-controls="waves" hidden>
+                        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                        <span data-zh="全部展开">Expand all</span>
+                        <span data-zh="全部收起" hidden>Collapse all</span>
+                    </button>
                 </div>
-                <div class="stat">
-                    <span class="num">80+</span>
-                    <span class="label">Apps Shipped</span>
+                <div id="waves">
+                    <details open>
+                        <summary>
+                            <svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg>
+                            <span data-zh="人工智能">AI</span>
+                            <span class="period" data-zh="2025 — 至今">2025 — Now</span>
+                        </summary>
+                        <div class="wave-body">
+                            <p data-zh="最近，我在研究哪些任务可以直接交给手机上的 AI 智能体。我也在探索图像生成、多智能体协作和端侧推理。">I’m exploring what AI agents can do on a phone, along with image generation, multi-agent systems and on-device inference.</p>
+                            <dl>
+                                <div><dt>Pixel Flux</dt><dd data-zh="创始人兼 CEO">Founder &amp; CEO</dd><dd>2025 — 2026</dd></div>
+                            </dl>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>
+                            <svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg>
+                            <span data-zh="加密货币">Cryptocurrency</span>
+                            <span class="period">2022 — 2025</span>
+                        </summary>
+                        <div class="wave-body">
+                            <p data-zh="在 Pionex，我参与设计加密货币交易系统和结构化产品，也负责代币运营和交易平台的产品策略。">At Pionex, I worked on cryptocurrency trading systems, structured products, token operations and exchange strategy.</p>
+                            <dl>
+                                <div><dt>Pionex</dt><dd>VP &amp; CDO</dd><dd>2022 — 2025</dd></div>
+                            </dl>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>
+                            <svg class="icon" aria-hidden="true"><use href="#i-smartphone"/></svg>
+                            <span data-zh="移动互联网">Mobile</span>
+                            <span class="period">2012 — 2022</span>
+                        </summary>
+                        <div class="wave-body">
+                            <p data-zh="我和团队为东南亚、拉美、中东和北非的用户开发工具应用和内容平台。从第一版上线，到获客、留存和商业化，我都参与其中。">I worked on mobile utilities and content platforms for Southeast Asia, Latin America, the Middle East and North Africa. I took products from launch through user acquisition, retention and monetization.</p>
+                            <dl>
+                                <div><dt>LinkSure <small data-zh="WiFi 万能钥匙">WiFi Master Key</small></dt><dd>CTO</dd><dd>2019 — 2022</dd></div>
+                                <div><dt>AppCooking</dt><dd data-zh="创始人兼 CEO">Founder &amp; CEO</dd><dd>2016 — 2020</dd></div>
+                                <div><dt data-zh="猎豹移动">Cheetah Mobile</dt><dd data-zh="高级总监">Senior Director</dd><dd>2012 — 2016</dd></div>
+                            </dl>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>
+                            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+                            <span data-zh="网络安全">Cybersecurity</span>
+                            <span class="period">2007 — 2012</span>
+                        </summary>
+                        <div class="wave-body">
+                            <p data-zh="从内核开发、逆向工程到终端防护，我在这几年里积累了系统软件的开发经验，也开始带工程团队。">I worked on OS kernels, reverse engineering and endpoint protection. This was also when I started leading engineering teams.</p>
+                            <dl>
+                                <div><dt>Comodo</dt><dd data-zh="高级经理">Senior Manager</dd><dd>2008 — 2012</dd></div>
+                                <div><dt data-zh="奇虎 360">Qihoo 360</dt><dd data-zh="核心工程师">Core Engineer</dd><dd>2007 — 2008</dd></div>
+                            </dl>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>
+                            <svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg>
+                            <span data-zh="互联网">Internet</span>
+                            <span class="period">2004 — 2007</span>
+                        </summary>
+                        <div class="wave-body">
+                            <p data-zh="2004 年，我在 Rorsoft 开始了第一份工程师工作。那几年，我把大部分时间都花在写代码上。">I started my engineering career at Rorsoft in 2004. I spent most of those first few years writing code.</p>
+                            <dl>
+                                <div><dt>Rorsoft</dt><dd data-zh="高级工程师">Senior Engineer</dd><dd>2004 — 2007</dd></div>
+                            </dl>
+                        </div>
+                    </details>
                 </div>
-                <div class="stat">
-                    <span class="num">4</span>
-                    <span class="label">Companies Built</span>
+            </section>
+
+            <section id="interests">
+                <p class="label"><span>03</span><span data-zh="工作之外">Beyond work</span></p>
+                <h2 data-zh="我的业余时间">After hours</h2>
+                <div class="gallery">
+                    <figure>
+                        <a href="assets/embedded.webp">
+                            <img src="assets/embedded.webp" loading="lazy" width="1672" height="941" alt="A pocket computer connected to a single-board computer under a desk lamp" data-zh-alt="台灯下，一台掌上电脑连着一块单板机">
+                        </a>
+                        <figcaption>
+                            <h3 data-zh="嵌入式系统和硬件">Embedded systems &amp; hardware</h3>
+                            <p data-zh="我喜欢折腾单板机和掌上电脑，给它们移植系统、调试驱动。最开心的是把自己写的工具装进口袋，随身带走。">I like porting operating systems to single-board computers and debugging drivers. The best part is carrying a tiny computer in my pocket that runs tools I wrote myself.</p>
+                        </figcaption>
+                    </figure>
+                    <figure>
+                        <a href="assets/drive.webp">
+                            <img src="assets/drive.webp" loading="lazy" width="1672" height="941" alt="A white sports car above the city at night" data-zh-alt="夜里，一辆白色跑车停在山路上，俯瞰灯火通明的城市">
+                        </a>
+                        <figcaption>
+                            <h3 data-zh="跑车">Sports cars</h3>
+                            <p data-zh="关上电脑，开车兜一圈，是我喜欢的放松方式。">One of my favorite ways to unwind is to close the laptop and go for a drive.</p>
+                        </figcaption>
+                    </figure>
+                    <figure>
+                        <a href="assets/acg.webp">
+                            <img src="assets/acg.webp" loading="lazy" width="1672" height="941" alt="Anime playing on a TV beside a game console, with a handheld, a controller and an open manga on the coffee table" data-zh-alt="电视里播着动画，旁边立着游戏主机，茶几上摆着掌机、手柄和摊开的漫画">
+                        </a>
+                        <figcaption>
+                            <h3 data-zh="ACG · 游戏与动漫">Games, anime &amp; manga</h3>
+                            <p data-zh="我喜欢玩主机游戏，也喜欢随手拿起掌机玩一会儿。放下手柄，就看动画、翻漫画。">I play on consoles and handhelds. When I put the controller down, I watch anime or read manga.</p>
+                        </figcaption>
+                    </figure>
                 </div>
-            </div>
+            </section>
+
+            <section id="contact" class="split">
+                <div>
+                    <p class="label"><span>04</span><span data-zh="联系我">Contact</span></p>
+                    <h2 data-zh="聊聊吧">Let’s talk</h2>
+                </div>
+                <div class="prose">
+                    <p data-zh="想聊技术和产品、找技术合伙人，或者交流手头的硬件项目？欢迎联系我。">Want to talk through a product idea, find a technical co-founder or compare hardware projects? Get in touch.</p>
+                    <div class="links">
+                        <a href="https://github.com/doskey" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>
+                        <a href="https://x.com/doskey" target="_blank" rel="noopener noreferrer">X <svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>
+                        <a href="https://www.linkedin.com/in/doskey/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>
+                        <button id="email-toggle" aria-controls="email" aria-expanded="false" hidden>
+                            <span data-zh="邮箱">Email</span>
+                            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                        </button>
+                    </div>
+                    <div class="email" id="email" hidden>
+                        <a></a>
+                        <button id="copy" aria-label="Copy email address" data-zh-label="复制邮箱地址" hidden>
+                            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                        </button>
+                        <span role="status"></span>
+                    </div>
+                </div>
+            </section>
         </div>
+    </main>
 
-        <div class="section">
-            <div class="section-label">Journey</div>
-            <ul class="timeline">
-                <li>
-                    <span class="period">2004 — 2007</span>
-                    <span class="title">Senior Engineer →</span> <span class="place">Rorsoft</span>
-                </li>
-                <li>
-                    <span class="period">2007 — 2008</span>
-                    <span class="title">Core Engineer →</span> <span class="place">Qihoo 360</span>
-                </li>
-                <li>
-                    <span class="period">2008 — 2012</span>
-                    <span class="title">Senior Manager →</span> <span class="place">Comodo</span>
-                </li>
-                <li>
-                    <span class="period">2012 — 2016</span>
-                    <span class="title">Senior Director →</span> <span class="place">Cheetah Mobile</span>
-                </li>
-                <li>
-                    <span class="period">2016 — 2020</span>
-                    <span class="title">Founder & CEO →</span> <span class="place">AppCooking</span>
-                </li>
-                <li>
-                    <span class="period">2019 — 2022</span>
-                    <span class="title">CTO →</span> <span class="place">LinkSure (WiFi Master Key)</span>
-                </li>
-                <li>
-                    <span class="period">2022 — 2025</span>
-                    <span class="title">VP & CDO →</span> <span class="place">Pionex</span>
-                </li>
-                <li>
-                    <span class="period">2025 — 2026</span>
-                    <span class="title">Founder & CEO →</span> <span class="place">Pixel Flux</span>
-                </li>
-                <li>
-                    <span class="period">Now</span>
-                    <span class="title">Exploring →</span> <span class="place">AI Agents · On-Device Intelligence · Autonomous Systems</span>
-                </li>
-            </ul>
+    <footer class="wrap">
+        <div class="signature"><img src="assets/mac.png" alt="" width="32" height="32"><span data-zh="沉默是金，偶尔也得发个版。">Silence is gold — but sometimes you ship.</span></div>
+        <a href="#top"><span data-zh="回到顶部">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    </footer>
+
+    <dialog id="viewer" aria-label="Pixel art gallery" data-zh-label="像素画廊">
+        <img alt="">
+        <div class="viewer-bar">
+            <span aria-live="polite"></span>
+            <button class="step" aria-label="Previous image" data-zh-label="上一幅" data-step="-1">
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+            </button>
+            <button class="step" aria-label="Next image" data-zh-label="下一幅" data-step="1">
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </button>
+            <button class="step" aria-label="Close" data-zh-label="关闭" id="close" autofocus>
+                <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+            </button>
         </div>
-
-        <div class="section">
-            <div class="section-label">Domains</div>
-            <div class="domain-grid">
-                <div class="domain-item">
-                    <div class="domain-name">AI & AIGC</div>
-                    <div class="domain-desc">Image generation, on-device inference, multi-agent systems, AI-native product architectures</div>
-                </div>
-                <div class="domain-item">
-                    <div class="domain-name">Product & Growth</div>
-                    <div class="domain-desc">0→1 product building, user acquisition, monetization at scale, global go-to-market</div>
-                </div>
-                <div class="domain-item">
-                    <div class="domain-name">Crypto & Fintech</div>
-                    <div class="domain-desc">Trading systems, structured products, token operations, exchange product strategy</div>
-                </div>
-                <div class="domain-item">
-                    <div class="domain-name">Mobile & Consumer</div>
-                    <div class="domain-desc">Global app portfolios, media utilities, content platforms across SEA, LATAM, MENA</div>
-                </div>
-                <div class="domain-item">
-                    <div class="domain-name">Security & Systems</div>
-                    <div class="domain-desc">Kernel development, endpoint defense, reverse engineering, OS internals</div>
-                </div>
-                <div class="domain-item">
-                    <div class="domain-name">Hardware & IoT</div>
-                    <div class="domain-desc">Device management, embedded systems, autonomous terminals, maker hardware</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <div class="section-label">Beyond Work</div>
-            <div class="interests-grid">
-                <div class="interest-item"><span class="icon">🔌</span> Circuit Boards & Dev Kits</div>
-                <div class="interest-item"><span class="icon">🏎️</span> Supercars</div>
-                <div class="interest-item"><span class="icon">🎮</span> Gaming</div>
-                <div class="interest-item"><span class="icon">📺</span> Anime</div>
-                <div class="interest-item"><span class="icon">🤓</span> Everything Geeky</div>
-            </div>
-        </div>
-
-        <div class="section">
-            <div class="section-label">Let's Talk</div>
-            <div class="about">
-                <p>Building something interesting? Looking for a technical co-founder? Or just want to geek out?</p>
-            </div>
-            <div class="links" style="margin-top: 16px;">
-                <a href="mailto:doskey.lee@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 4px;"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>Email</a>
-                <a href="https://github.com/doskey"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 4px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>GitHub</a>
-                <a href="https://x.com/doskey"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 4px;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a>
-                <a href="https://www.linkedin.com/in/doskey/"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 4px;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
-            </div>
-        </div>
-
-        <div class="footer">
-            <span class="quote">"silence is gold — but sometimes you ship."</span>
-            <span>doskey.net</span>
-        </div>
-    </div>
-
-    <script>
-        (function() {
-            const canvas = document.getElementById('bg');
-            const ctx = canvas.getContext('2d');
-            let w, h, rafId;
-            let time = 0;
-
-            const orbs = [
-                { color: [0, 255, 136], phase: 0, speed: 0.4, radius: 0.35 },
-                { color: [255, 51, 102], phase: 2, speed: 0.3, radius: 0.3 },
-                { color: [102, 51, 255], phase: 4, speed: 0.35, radius: 0.28 }
-            ];
-
-            function resize() { w = canvas.width = innerWidth; h = canvas.height = innerHeight; }
-
-            function draw() {
-                ctx.clearRect(0, 0, w, h);
-                time += 0.003;
-                const size = Math.max(w, h);
-
-                for (const orb of orbs) {
-                    const t = time * orb.speed + orb.phase;
-                    const x = w * (0.3 + 0.4 * Math.sin(t * 0.7) * Math.cos(t * 0.3));
-                    const y = h * (0.3 + 0.4 * Math.cos(t * 0.5) * Math.sin(t * 0.8));
-                    const r = size * orb.radius;
-
-                    const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
-                    const [cr, cg, cb] = orb.color;
-                    grad.addColorStop(0, `rgba(${cr}, ${cg}, ${cb}, 0.12)`);
-                    grad.addColorStop(0.4, `rgba(${cr}, ${cg}, ${cb}, 0.05)`);
-                    grad.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, 0)`);
-
-                    ctx.fillStyle = grad;
-                    ctx.fillRect(x - r, y - r, r * 2, r * 2);
-                }
-
-                rafId = requestAnimationFrame(draw);
-            }
-
-            let resizeTimer;
-            addEventListener('resize', function() {
-                clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(resize, 150);
-            });
-
-            document.addEventListener('visibilitychange', function() {
-                if (document.hidden) {
-                    cancelAnimationFrame(rafId);
-                } else {
-                    rafId = requestAnimationFrame(draw);
-                }
-            });
-
-            resize();
-            draw();
-        })();
-    </script>
+    </dialog>
 </body>
 </html>
